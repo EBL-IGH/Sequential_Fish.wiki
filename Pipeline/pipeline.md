@@ -7,7 +7,7 @@ If you end modifying pipeline parameters and re-runing a script you must re-run 
 
 # 1. Input
 
-This [step](input.md) is **critical** and will allow the pipeline to read your data, mapping all your images stacks and associating cycles with the targeted single molecule. To this end you need to organize your working directory in the way described in the [input documentation](input.md). If you are using a stable version of the pipeline once this step is sucessful all the subsequent steps will work.   
+This [step](input) is **critical** and will allow the pipeline to read your data, mapping all your images stacks and associating cycles with the targeted single molecule. To this end you need to organize your working directory in the way described in the [input documentation](input.md). If you are using a stable version of the pipeline once this step is sucessful all the subsequent steps will work.   
 
 # 2. Spatial Quantification
 
