@@ -25,7 +25,7 @@ In this [script](segmentation.md) nuclei and cytoplasm are segmented using defau
 
 Masks are saved on the hard-drive 
 
-## Drift detection
+## Drift
 
 In this [script](drift.md) a cross-correlation analysis is performed in Fourrier space to detect **drift** between cycles. This aims at correcting a drift induced by the imaging system whose camera might not return exactly to the same position cycle after cycles. Rotations or cell deformations are not corrected. 
 
@@ -33,11 +33,11 @@ In this [script](drift.md) a cross-correlation analysis is performed in Fourrier
 
 This step has a fast computation time and is meant to correct artifacts induced by subsequent rounds of chemical washout and correcting detected spots coordinates.
 
-## Stack alignement
+## Alignement
 
 Stack are not actually aligned to not modify or duplicate raw data, however single molecules coordinates are shifted so all positions match the **reference cycle**. Note that when signal needs to be shifted (for quantification or viewing purpose) the drift information is retrived from the [drift quantification step](drift.md) and the array is accordingly shifted.
 
-## Washout artifacts correction
+## Washout
 
 After a few rounds of imaging chemical washouts can leave residual signal from previous cycles and induce false detections. To this end detection is also performed during washout cycle and positions with residual signal are excluded. More informations on this [algorithm](washout.md).
 
@@ -45,3 +45,29 @@ After a few rounds of imaging chemical washouts can leave residual signal from p
 
 The final step of the pipeline using all the information previously acquired to perform cell to cell quantification computing all the ***[bigfish]()*** package spatial features and assigning all detected spots to segmented cells through a *cell id*.  
 All the cells informations are exported to the **Cell** table.
+
+# Runing pipeline
+
+After activating your Sequential_Fish environnement you can run the pipeline using the commands presented below. You can monitor pipeline progression with the run_log.log file created in your working directory.
+
+* To launch the entire pipeline  
+
+```bash
+python -m Sequential_Fish pipeline "path_to_my_working_directory"
+```
+*All scripts from pipeline will be run in correct order. If a script fails the other scripts from same steps will be run after which the pipeline will stop.*
+
+* To launch a specific script (i.e detection)
+
+```bash
+python -m Sequential_Fish pipeline detection "path_to_my_working_directory"
+```
+*Here only the detection script will be run*
+
+
+* To launch a set of scripts in specified order
+
+```bash
+python -m Sequential_Fish pipeline input detection segmentation "path_to_my_working_directory"
+```
+*Here first input is run, then detection and finally segmentation.*
