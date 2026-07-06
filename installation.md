@@ -37,3 +37,4 @@ After creating and activating your python environnement :
 ```bash
 pip install Sequential_Fish
 ```
+**You are ready to use the Sequential Fish package, move how to the next [section](get_started) to get started!**
