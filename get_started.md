@@ -7,7 +7,7 @@ Welcome to Sequential_Fish get started section. This section will help you learn
 While functioning and to output quantification and analysis results the pipeline will write files to your disk. Everything will be stored in the working directory. Each dataset you process should have its own working directory.  
 
 ## Folder structure
-Here is the typical and minimal required file to run a quantification.  
+Here is the typical and minimal required file structure to run a quantification.  
 In this example folder we find the **FISH_STACK** folder containing one subfolder for each field of view acquired.
 Note that each location folders contains the images stack as **ome.tiff**.  
 The **[experience_file.xlsx](#experience-file)** contains the information on your experiment cycle order.
@@ -76,9 +76,11 @@ style="max-height: 400px; border-radius: 8px; display: block; margin: 0 auto;" a
 
 Here are the settings filled with the information from our example working directory. Note that wavelength list is not filled as we have only one imaging channel. In this example FISH signal is in channel 1 (indexed 0) and DAPI signal is in channel 2 (indexed 1).  
 
+<div align="center">
 <img src= 
 "./illustrations/settings/general_settings_example.png" 
 style="max-height: 400px; border-radius: 8px; display: block; margin: 0 auto;" alt="center">  
+</div>
 
 Click *OK* to validate your input. A new file **pipeline_parameters.json** is created (or updated) in your working directory. Next step is to run the input step from the quantification pipeline.  
 
