@@ -41,9 +41,10 @@ working_directory
 
 The experience file contains the information on the fluidics cycle. It should contains one line per cycle and one column per acquisition channel.
 
-<img src= 
-"./illustrations/experiment_file/basic.png" 
-style="max-height: 400px; border-radius: 8px; display: block; margin: 0 auto;" alt="center">   
+<div align="center">
+<img src="./illustrations/experiment_file/basic.png"
+ height=400>  
+</div>
 
 Note that **washout cycles** are specified with **same name** wheras interest genes each cycle should have a **different names**.  
 Later on we will add an other column to the file containg the thresholds used for single molecule detection. But first we need to set-up the [pipeline parameters](#pipeline-parameters).
@@ -58,10 +59,11 @@ Open a terminal and activate your Sequential_Fish environnement then run the com
 ```
 
 This command will inizialise your **pipeline_parameters.json** and prompt you with a graphical interface to set parameters. For now let us at the **general** tab containing all parameters needed to run the input step of pipeline.
-
-<img src= 
-"./illustrations/settings/general_settings.png" 
-style="max-height: 400px; border-radius: 8px; display: block; margin: 0 auto;" alt="center">   
+ 
+<div align="center">
+<img src="./illustrations/settings/general_settings.png" 
+ height=400>  
+</div>
 
 * **Fish folder** : Folder containing all the location folder as mentionned [above](#folder-structure).
 * **Voxel Size** : (zyx) Size of pixel from your microscope in **nanometers**, z size corresponds to the distance between two slices.
@@ -78,8 +80,7 @@ Here are the settings filled with the information from our example working direc
 
 <div align="center">
 <img src= 
-"./illustrations/settings/general_settings_example.png" 
-style="max-height: 400px; border-radius: 8px; display: block; margin: 0 auto;" alt="center">  
+"./illustrations/settings/general_settings_example.png" height=400>  
 </div>
 
 Click *OK* to validate your input. A new file **pipeline_parameters.json** is created (or updated) in your working directory. Next step is to run the input step from the quantification pipeline.  
