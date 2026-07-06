@@ -61,8 +61,7 @@ Open a terminal and activate your Sequential_Fish environnement then run the com
 This command will inizialise your **pipeline_parameters.json** and prompt you with a graphical interface to set parameters. For now let us at the **general** tab containing all parameters needed to run the input step of pipeline.
  
 <div align="center">
-<img src="./illustrations/settings/general_settings.png" 
- height=400>  
+<img src="./illustrations/settings/general_settings.png" height=400>  
 </div>
 
 * **Fish folder** : Folder containing all the location folder as mentionned [above](#folder-structure).
