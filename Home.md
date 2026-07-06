@@ -26,3 +26,13 @@ All the raw data from quantification is available for custom analysis but you ca
  * Nco-localization analysis
  * Quantitative distributions
  * Single molecule expression correlation analysis
+
+# Requirements
+
+Here are the requirements to run the Sequential_Fish package :
+
+* Python3.12 installation
+* ome.tiff file structure
+* One channel contains dapi signal.
+* 64GB + ram (depending on cycle numbers - this might evolve in the future as the pipeline is still in early stage of development and memory usage is not optimized)
+* GPU set up with cellpose [Not compulsory but higly recommanded]
