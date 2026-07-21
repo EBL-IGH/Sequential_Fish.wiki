@@ -17,23 +17,26 @@ working_directory
 ├── experience_file.xlsx
 └── FISH_STACK
     ├── Location01
-    │   ├── cycle0.ome.tiff
-    │   ├── cycle1.ome.tiff
-    │   ├── cycle2.ome.tiff
-    │   ├── cycle3.ome.tiff
-    │   └── cycle4.tiff
+    │   ├── img000_000_000000_0000000000.ome.tiff
+    │   ├── img000_000_000000_0000000000.ome.tiff
+    │   ├── img000_000_000000_0000000000.ome.tiff
+    │   ├── img000_000_000000_0000000000.ome.tiff
+    │   ├── img000_000_000000_0000000000.ome.tiff
+    │   └── ...
     ├── Location02
-    │   ├── cycle0.ome.tiff
-    │   ├── cycle1.ome.tiff
-    │   ├── cycle2.ome.tiff
-    │   ├── cycle3.ome.tiff
-    │   └── cycle4.tiff
+    │   ├── img000_000_000000_0000000000.ome.tiff
+    │   ├── img000_000_000000_0000000000.ome.tiff
+    │   ├── img000_000_000000_0000000000.ome.tiff
+    │   ├── img000_000_000000_0000000000.ome.tiff
+    │   ├── img000_000_000000_0000000000.ome.tiff
+    │   └── ...
     ├── Location03
-    │   ├── cycle0.ome.tiff
-    │   ├── cycle1.ome.tiff
-    │   ├── cycle2.ome.tiff
-    │   ├── cycle3.ome.tiff
-    │   └── cycle4.tiff
+    │   ├── img000_000_000000_0000000000.ome.tiff
+    │   ├── img000_000_000000_0000000000.ome.tiff
+    │   ├── img000_000_000000_0000000000.ome.tiff
+    │   ├── img000_000_000000_0000000000.ome.tiff
+    │   ├── img000_000_000000_0000000000.ome.tiff
+    │   └── ...
     ...
 ```
 
@@ -46,7 +49,7 @@ The experience file contains the information on the fluidics cycle. It should co
  height=400>  
 </div>
 
-Note that **washout cycles** are specified with **same name** wheras interest genes each cycle should have a **different names**.  
+Note that **washout cycles** are specified with **same name** wheras interest genes should have **different names** in each cycles.  
 Later on we will add an other column to the file containg the thresholds used for single molecule detection. But first we need to set-up the [pipeline parameters](#pipeline-parameters).
 
 # Pipeline parameters
@@ -73,7 +76,7 @@ This command will inizialise your **pipeline_parameters.json** and prompt you wi
 * **Map filename** : Filename of the experience file including file extension.
 * **Genes names key** : List of all **columns names** in the experience file containing genes to detect. Use commas to delimit two columns.
 * **Cycle key** : Name of column indicating cycles in the experience file.
-* **Cycle regex** : Regex capturing the filename of image stack containing the cycle 0 stack.  
+* **Cycle regex** : Regex capturing the filename of image stacks. There should be a capturing group (i.e parenthensis) capturing cycle number.  
 
 Here are the settings filled with the information from our example working directory. Note that wavelength list is not filled as we have only one imaging channel. In this example FISH signal is in channel 1 (indexed 0) and DAPI signal is in channel 2 (indexed 1).  
 
@@ -83,6 +86,11 @@ Here are the settings filled with the information from our example working direc
 </div>
 
 Click *OK* to validate your input. A new file **pipeline_parameters.json** is created (or updated) in your working directory. Next step is to run the input step from the quantification pipeline.  
+
+> **About regex**  
+> Regex are designed to to capture information from a string (text) in order to do so it describes a way to match a sequence of caracter here *img0(\d{2})_.* * will match sequences starting with img0 then followed by two integers then followed by _ and any caracter afterwards.  
+> Note that the parenthesis **()** are delimiting the capturing group in other word the information we want to extract from the sequence, so in this case the two integers (\d{2}) which correspond to the cycle number. You can learn more about this and test your regex on [regexr website](https://regexr.com/).
+
 
 # Input step
 
