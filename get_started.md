@@ -121,24 +121,11 @@ If you already used napari before you can notice a few widgets are have been add
 > **Tip** : While using the napari viewer keep an eye on the terminal window which will inform you of actions progression.  
 
 <div align=center>
-    <table>
-        <tr>    
-            <td width=300 valign="top"> <img src="illustrations/napari_get_started/image_layer_options.png" height=400 width=300> </td>
-            <td valign="top">
-                <div height=200>
-                    After loading your image you can modify some visualization options such as the contrast and the colormap.
-                    <br>
-                    Now for segmentation purpose let us visualize also the dapi. Without changing the target tick the dapi radio button and again <b>load signal</b> button. By default dapi is loading in blue but again you can change colormap and contrast if needed.
-                    <br>
-                    </br>
-                </div>
-                <div align=center>
-                    <img src=illustrations/napari_get_started/fish_plus_dapi_example.png height=400>
-                </div>
-            </td>
-        </tr>
-    </table>
+    <img src="illustrations/napari_get_started/image_layer_options.png" height=400 width=300>
+    <img src=illustrations/napari_get_started/fish_plus_dapi_example.png height=400>
 </div>
+After loading your image you can modify some visualization options such as the contrast and the colormap.
+Now for segmentation purpose let us visualize also the dapi. Without changing the target tick the dapi radio button and again <b>load signal</b> button. By default dapi is loading in blue but again you can change colormap and contrast if needed.
 
 ## Interactive segmentation
 
