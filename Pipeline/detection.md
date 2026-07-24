@@ -104,3 +104,12 @@ To reduce computing time the software performs several detections simultaneously
 ## Exclude slices at stack extremities
 
 Some experimental material can yield noisy signal in first or last slices. To adress this issue the **DETECTION_SLICE_TO_REMOVE** can be used. It can contain two integers, the first is the numbler of slices to exclude from the bottom of the stack and the second from the top of the stack. If you don't want to exclude any leave a blank, for example to exclude 5 slices on the bottom of the stack but none on the top set the parameter to : **5,**.
+
+# Advice on threshold settings
+
+#TODO
+
+> **About LoG+Threshold algorithm**  
+> Unfortunately, in a large majority of cases the perfect threshold does not exist and you will end up or missing true spots or detecting false spots. To my experience, though, this is hardly an issue as this error is negligible and will not impact your statistics.  
+> The LoG filter + threshold algorithm is very robust to noise and allows quantification as long as the signal is decent. I have tried different deep learning models to achieve this task and up to this date have not find anything more satisfying, one the one hand you do have to set user parameters which is both time consuming and dependend on user but on the other hand the detection process is very clear and we keep the possibility to reach another outcome by modifying spot size parameter without having to retrain a detection model.  
+> Finally, due to training logic a deep learning based detection cannot perform better than the human eye which trained it or if does we cannot assess it on un-labeled data. Using a deterministic algorithm we know the logic that seperate an undetected spot from a detected spot.
