@@ -106,7 +106,45 @@ From there we can start to quantifify our data they are several ways to process 
 
 # Preparing detection and segmentation
 
-We will now perform interactive single molecule detection and cell segmentation to better understand the parameters you will have to set. To this end we open the **viewer** module by running the command :  
+We will now perform **interactive** single molecule detection and cell segmentation to better understand the parameters you will have to set. To this end we open the **viewer** module by running the command :  
+
 ```bash
 (Sequential_Fish) python -m Sequential_Fish viewer "path_to_working_directory"
 ```
+
+<div align=center>
+<img src="illustrations/napari_get_started/home_window.png">
+</div>
+
+If you already used napari before you can notice a few widgets are have been added to the interface. Upon opening you should see on the right the **Data** enabled allowing us to load data. Before clicking anything let us notice the other two tabs : **Segmentation** and **Thresholds** as well as the **select locations** button on the bottom left corner of the screen. When performing action in the viewer such as loading visual data the software will load the data for all selected locations which can be time consuming and memory intensive. For now, for a better interactivity let us select one location from the pannel and click the **select locations** button. Then on the right pannel select a target you would like to visualize, in my case, *POLR2A* and then click the **load signal** button.
+
+> **Tip** : While using the napari viewer keep an eye on the terminal window which will inform you of actions progression.  
+
+<div align=center>
+    <table>
+        <tr>    
+            <td width=300 valign="top"> <img src="illustrations/napari_get_started/image_layer_options.png" height=400 width=300> </td>
+            <td valign="top">
+                <div height=200>
+                    After loading your image you can modify some visualization options such as the contrast and the colormap.
+                    <br>
+                    Now for segmentation purpose let us visualize also the dapi. Without changing the target tick the dapi radio button and again <b>load signal</b> button. By default dapi is loading in blue but again you can change colormap and contrast if needed.
+                    <br>
+                    </br>
+                </div>
+                <div align=center>
+                    <img src=illustrations/napari_get_started/fish_plus_dapi_example.png height=400>
+                </div>
+            </td>
+        </tr>
+    </table>
+</div>
+
+## Interactive segmentation
+
+To beging let us select the **Segmentation** tab on the bottom right of the interface. This will show the segmentation widget using [cellpose cpsam model](https://cellpose.readthedocs.io/en/latest/models.html). For our first try let us try to segment nuclei out of the box. In the image parameter select the layer which name contains *dapi_signal* and click the **Run** button.
+
+<div align=center>
+    <img src=illustrations/napari_get_started/segmentation_widget.png heigh>
+    <img src=illustrations/napari_get_started/segmentation_first_try.png height=400>
+</div>
