@@ -1,1 +1,1 @@
-Sequential Fish - BSD 2-Clause License; Floric Slimani ; CNRS - IGH.
+Sequential Fish - BSD 2-Clause License; Floric Slimani ; CNRS - IGH. DOI : https://doi.org/10.5281/zenodo.15683711
