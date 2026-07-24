@@ -1,0 +1,1 @@
+Sequential Fish - BSD 2-Clause License; Floric Slimani ; CNRS - IGH.
