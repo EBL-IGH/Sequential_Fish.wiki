@@ -163,11 +163,11 @@ To perform detection you will have to set a threshold for each cycle and for eac
 
 
 > **Hide a layer** : You can hide a a layer on the left pannel by clicking the eye icon next to its name. In the screenshot above I hid the dapi layer.
-> <div><img src=illustrations/napari_get_started/hide_delete_layer.png>
+> <div><img src=illustrations/napari_get_started/hide_delete_layer.png></div>
 
 <br></br>
 <div align=center>
-<div valign=center> <img src=illustrations/napari_get_started/detection_layers.png> </div>
+<img src=illustrations/napari_get_started/detection_layers.png>
 <img src=illustrations/napari_get_started/first_detection.png>
 </div>
 
@@ -180,7 +180,7 @@ Setting thresholds is the most time consuming step for user as you will have to 
 
 >**Reading pixel value**  
 > To read a pixel value on Napari first select the layer from which you want the value and then hover the pixel of interest. You will be able to read the value on the bottom left corner.
-> <div align=center> <img src=illustrations/napari_get_started/pixel_value.png width=500> <img src=illustrations/napari_get_started/filtered_pixel_value.png width=500> </div>
+> <div align=center> <img src=illustrations/napari_get_started/pixel_value.png width=450> <img src=illustrations/napari_get_started/filtered_pixel_value.png width=450> </div>
 
 <br></br>
 When reaching a satisfying threshold value enter it in the appropriate column in the table on the right and click the **save** button, this will update your **experience file**. Once all the thresholds are completed you are ready to launch the pipeline !
