@@ -100,7 +100,7 @@ The input step is the basis of Sequential Fish package and should be run before 
 (Sequential_Fish) python -m Sequential_Fish pipeline input "path_to_working_directory"
 ```
 
-A detailed description of the input step is available in [this section](/Pipeline/input). To sum up the software will assign each cycle to corresponding genes and map every locations you have imaged, This information is stored in the *result_tables/* folder inside two tables : ***Input*** and ***Gene_map***. Additionaly, the input script will check correct the structure of the working directory and that mapping matches information found in the images stack. You can follow input processing in the terminal, if any error should occur they will be written in the **run_log.log** file at the root of your working directory.  
+A detailed description of the input step is available in [this section](/input). To sum up the software will assign each cycle to corresponding genes and map every locations you have imaged, This information is stored in the *result_tables/* folder inside two tables : ***Input*** and ***Gene_map***. Additionaly, the input script will check correct the structure of the working directory and that mapping matches information found in the images stack. You can follow input processing in the terminal, if any error should occur they will be written in the **run_log.log** file at the root of your working directory.  
 
 From there we can start to quantifify our data they are several ways to process forward, to better understand what will happen to your data let us open the **viewer** module.  
 
@@ -151,7 +151,7 @@ Once statisfied with your parameters for both nuclei and cytoplasm segmentation 
 
 ## Setting thresholds for single molecule detection
 
-This section aims to get your started with single molecule detection and threshold setting. For a full insight on algorithm functionment checkout the [dedicated section](./Pipeline/detection#algorithm-functionnement).  
+This section aims to get your started with single molecule detection and threshold setting. For a full insight on algorithm functionment checkout the [dedicated section](./detection#algorithm-functionnement).  
 
 First open the viewer and load a fish signal as described [above](#preparing-detection-and-segmentation) and go in the **Thresholds** tab in the bottom right corner of the interface.  
 
@@ -176,14 +176,14 @@ Two new layers are added to the viewer : *filtered image* a signal layer and *de
 
 * **The filtered image layer** is an enhanced image for spot detection it is computed on original signal using a Laplacian of Gaussian filter (LoG). The thresholds are set as cutoffs for the values of the **filtered image** and **not** the original signal.
 
-Setting thresholds is the most time consuming step for user as you will have to process through tries and repeats to find an apropriate threshold for each cycle and each color. The purpose of this section is just to get you started with spot detection but you can find my complete process for setting a threshold in the [detection section](./Pipeline/detection#advice-on-threshold-settings). 
+Setting thresholds is the most time consuming step for user as you will have to process through tries and repeats to find an apropriate threshold for each cycle and each color. The purpose of this section is just to get you started with spot detection but you can find my complete process for setting a threshold in the [detection section](./detection#advice-on-threshold-settings). 
 
 >**Reading pixel value**  
 > To read a pixel value on Napari first select the layer from which you want the value and then hover the pixel of interest. You will be able to read the value on the bottom left corner.
 > <div align=center> <img src=illustrations/napari_get_started/pixel_value.png width=450> <img src=illustrations/napari_get_started/filtered_pixel_value.png width=450> </div>
 
 <br></br>
-When reaching a satisfying threshold value enter it in the appropriate column in the table on the right and click the **save** button, this will update your **experience file**. Once all the thresholds are completed you are ready to launch the pipeline !
+When reaching a satisfying threshold value enter it in the appropriate column in the table on the right and click the **save** button, this will update your **experience file**. Once all the thresholds are completed you are ready to launch the pipeline ! If you modified the spot size don't forget to update your pipalne parameters.
 
 <div align=center>
 <img src=illustrations/napari_get_started/threshold_table.png>
@@ -191,3 +191,12 @@ When reaching a satisfying threshold value enter it in the appropriate column in
 <br></br>
 
 # Launching the pipeline
+
+You are ready to launch the pipeline, enter the command below to start. You can monitor progress directly or in the *run_log.log* file located at your working directory's root.  
+Computation will take several hours depending on your configuration, dataset and parameters, in the meantime you can read more about the [pipeline](./pipeline) or about the [analysis](./analysis_pipelines). In case you run into any issue and have to reload the pipeline you don't have to reload from start, checkout the [command line section](./comand_line_interface). If you are blocked or spot any unintended behavior consider opening an [issue](https://github.com/EBL-IGH/Sequential_Fish/issues) on the github.
+
+```bash
+(Sequential_Fish) python -m Sequential_Fish pipeline "path_to_working_directory"
+```
+
+Upon progression in the pipeline a lot more tools will be enabled to monitor quantification in the **viewer** module, a full documentation is available [here](./viewer).
