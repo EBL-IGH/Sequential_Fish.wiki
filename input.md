@@ -12,9 +12,9 @@ The script first tries to open metadata from ome file structure. If you are buil
 
 The structural information of image stacks and their path is stored in the **Input** table in the *result_tables* folder.
 
-```
-Ome files : Ome tiff files are meant to split an image stack in multiple files. Metadata can be described in all files, in an external files or only in first file. We exploit the later using tifffile package opening the first file (cycle0) we can access the whole image stack. If this logic fails the software will not be able to work properly.
-```  
+
+> **Ome files** : 
+> Ome tiff files are meant to split an image stack in multiple files. Metadata can be described in all files, in an external files or only in first file. We exploit the later using tifffile package opening the first file (cycle0) we can access the whole image stack. If this logic fails the software will not be able to work properly.  
 
 ## Mapping cycles
 
