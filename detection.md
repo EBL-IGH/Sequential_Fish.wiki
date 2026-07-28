@@ -17,7 +17,7 @@ Fluorescent single molecules appears on FISH images as bright, most often tiny, 
 
 For each single molecule pixel coordinates of local maxima are passed down to the software as the single molecules positions.
 
-> Selecting a threshold : 
+> **Selecting a threshold** :  
 > Threshold is aplied only on the image resulting from LoG filter meaning that the threshold value should NOT be based on original intensity values.*
 
 This algorithm can have really good performance given that you are willing to set a threshold. However regions with a high density of spot such as transcription site or foci will yield only one or two spots due to the max filter. To adress this issue a second algorithm is ran and [is described below](#dense-region-deconvolution).
