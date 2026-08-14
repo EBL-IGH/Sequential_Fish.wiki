@@ -1,18 +1,27 @@
 #
 * [Home](./Home)  
 * [Get started](./get_started)  
+* Material&Methods  
 
 # Pipeline
-0. [Overview](./pipeline)  
+0. [Overview](./pipeline_overview)  
 0.1 [Parameters](./pipeline_parameters)
-1. [Input](./input)
-2. [Segmentation](./segmentation)
-3. [Detection](./detection)
+1. [Input](./pipeline_input)
+2. [Segmentation](./pipeline_segmentation)
+3. [Detection](./pipeline_detection)
 4. [Drift](./drift)
-5. [Alignement](./alignement)
-6. [Washout](./washout)
-7. [Quantification](./quantification)
+5. [Alignement](./pipeline_alignement)
+6. [Washout](./pipeline_washout)
+7. [Quantification](./pipeline_quantification)
 
 # Viewer
 
+* Module presentation
+
 # Analysis
+
+* Overview
+* Pipeline data boards
+* Distributions extracts
+* Co-localization
+* Multivariate analysis

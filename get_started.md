@@ -100,7 +100,7 @@ The input step is the basis of Sequential Fish package and should be run before 
 (Sequential_Fish) python -m Sequential_Fish pipeline input "path_to_working_directory"
 ```
 
-A detailed description of the input step is available in [this section](./input). To sum up the software will assign each cycle to corresponding genes and map every locations you have imaged, This information is stored in the *result_tables/* folder inside two tables : ***Input*** and ***Gene_map***. Additionaly, the input script will check correct the structure of the working directory and that mapping matches information found in the images stack. You can follow input processing in the terminal, if any error should occur they will be written in the **run_log.log** file at the root of your working directory.  
+A detailed description of the input step is available in [this section](./pipeline_input). To sum up the software will assign each cycle to corresponding genes and map every locations you have imaged, This information is stored in the *result_tables/* folder inside two tables : ***Input*** and ***Gene_map***. Additionaly, the input script will check correct the structure of the working directory and that mapping matches information found in the images stack. You can follow input processing in the terminal, if any error should occur they will be written in the **run_log.log** file at the root of your working directory.  
 
 From there we can start to quantifify our data they are several ways to process forward, to better understand what will happen to your data let us open the **viewer** module.  
 
@@ -193,7 +193,7 @@ When reaching a satisfying threshold value enter it in the appropriate column in
 # Launching the pipeline
 
 You are ready to launch the pipeline, enter the command below to start. You can monitor progress directly or in the *run_log.log* file located at your working directory's root.  
-Computation will take several hours depending on your configuration, dataset and parameters, in the meantime you can read more about the [pipeline](./pipeline) or about the [analysis](./analysis_pipelines). In case you run into any issue and have to reload the pipeline you don't have to reload from start, checkout the [command line section](./comand_line_interface). If you are blocked or spot any unintended behavior consider opening an [issue](https://github.com/EBL-IGH/Sequential_Fish/issues) on the github.
+Computation will take several hours depending on your configuration, dataset and parameters, in the meantime you can read more about the [pipeline](./pipeline_overview) or about the [analysis](./analysis_pipelines). In case you run into any issue and have to reload the pipeline you don't have to reload from start, checkout the [command line section](./comand_line_interface). If you are blocked or spot any unintended behavior consider opening an [issue](https://github.com/EBL-IGH/Sequential_Fish/issues) on the github.
 
 ```bash
 (Sequential_Fish) python -m Sequential_Fish pipeline "path_to_working_directory"
