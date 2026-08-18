@@ -34,7 +34,15 @@ The correlation matrix is formed by computing Pearson's r coefficient to study d
 
 This plot aims at help you consider which dimensions are relevant for analysis and which contribute mostly to noise. There are three ways of selecting an appropriate number of dimensions for the PCA analysis. First is called **Kaiser criterion** and states that one should retain all dimensions whose eigenvalue is superior to 1. Second is to draw the eigenvalues in an ordinated manner (scree plot) and consider the elbow point of the curve as the threshold for selecting dimensions. Third is to retain as many dimensions as to explain 80% of the data variance this can be visualized in the pie plot.  
 
-During this automated analysis **we use the Kaiser criterion**. 
+During this automated analysis **we use the Kaiser criterion**.
+
+### New dimensions and loadings
+
+PCA yields new orthogonal dimensions explaining a part of total variance. On each of these dimensions rnas contribute differently. The contribution of an rna to a dimension is called **loadings** and is the heart of the analysis. When a group of rnas loads heavily on a dimension it means that part of the sample variance is explained by the group than by the individuals. The ***loadings*** plot allow us to identify the principal components of the new dimensions and thus define and underlying structure of the data.  
+
+The results must be interpreted with caution and be used as guides to create or strengthen hypothesis as they are not proving cause-effects relationship, only structural behavior. What is more every data set will yield an underlying structure even if in poorly correlated data this structure will only explain **noise**.  
+
+Noise can random because your data is poorly correlated and there is no interesting underlying structure to study, or coming from biological processes that are not of interest to you (cell cycle, cell stress...) and inducing a correlated behavior to your sample. To account for biological noise we propose a few extra tools : **partial cross-correlation** and **normalisation using control genes**.
 
 ## Co-localization analysis
 
