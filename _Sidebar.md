@@ -20,8 +20,8 @@
 
 # Analysis
 
-* Overview
+* [Overview](./analysis_overview)
 * Pipeline data boards
 * Distributions extracts
 * Co-localization
-* Multivariate analysis
+* [Multivariate analysis](./analysis_multivariate.)
