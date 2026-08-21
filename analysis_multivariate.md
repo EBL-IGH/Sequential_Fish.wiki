@@ -20,7 +20,11 @@ In this pipeline we investigate reliationship between single molecule number in 
 
 ### Correlation matrix
 
-The correlation matrix is formed by computing Pearson's r coefficient to study direct correlation between RNAs. This is not multivariate analysis but it is a preliminary step to dertime if multivariate analysis is relevant. Indeed a dataset explain by direct correlation will yield any underlying structure as statistics will be overly dominated by direct correlations. In such case correlated variates should be grouped beforehand or one should be eliminated.
+The correlation matrix is formed by computing Pearson's r coefficient to study direct correlation between RNAs. This is not multivariate analysis but it is a preliminary step to dertime if multivariate analysis is relevant. Indeed a dataset explain by direct correlation will be overly dominated by direct correlations. In such case correlated variates should be grouped beforehand or one should be eliminated to assess such as case one can refer to [partial correlations](#partial-correlation).
+
+<div align="center">
+<img src = illustrations/multivariate/correlation_matrix.png height=800>
+</div>
 
 ### Sanity metrics
 
@@ -30,11 +34,18 @@ The correlation matrix is formed by computing Pearson's r coefficient to study d
 
 * Kaiser–Meyer–Olkin test (KMO) : This test sample adequacy to be interpreted throught PCA a value below 0.7 reveals critical multicolinearity within sample making dimension reduction inadequate. Sample with KMO > 0.7 are acceptable and >0.8 are interesting to investigate.
 
+> **About the use of 'foci rnas' option**  
+> Using this option user can split a population in its **free** and **clustered** part. This two new population will be added to the existing population meaning that *population_A* can coexist with *population_A_clustered* and *population_A_free*. Needless to say this will create artificial correlation and colinearity in the data when running PCA make sure to remvoe your 'focis rnas' option ***or*** to filter out the main population using the **filter rna** population.
+
 ### Number of dimension
 
 This plot aims at help you consider which dimensions are relevant for analysis and which contribute mostly to noise. There are three ways of selecting an appropriate number of dimensions for the PCA analysis. First is called **Kaiser criterion** and states that one should retain all dimensions whose eigenvalue is superior to 1. Second is to draw the eigenvalues in an ordinated manner (scree plot) and consider the elbow point of the curve as the threshold for selecting dimensions. Third is to retain as many dimensions as to explain 80% of the data variance this can be visualized in the pie plot.  
 
 During this automated analysis **we use the Kaiser criterion**.
+
+<div align="center">
+<img src=illustrations/multivariate/number_of_dimensions_selection.png>
+</div>
 
 ### New dimensions and loadings
 
@@ -42,8 +53,19 @@ PCA yields new orthogonal dimensions explaining a part of total variance. On eac
 
 The results must be interpreted with caution and be used as guides to create or strengthen hypothesis as they are not proving cause-effects relationship, only structural behavior. What is more every data set will yield an underlying structure even if in poorly correlated data this structure will only explain **noise**.  
 
-Noise can random because your data is poorly correlated and there is no interesting underlying structure to study, or coming from biological processes that are not of interest to you (cell cycle, cell stress...) and inducing a correlated behavior to your sample. To account for biological noise we propose a few extra tools : **partial cross-correlation** and **normalisation using control genes**.
+Noise can random because your data is poorly correlated and there is no interesting underlying structure to study, or coming from biological processes that are not of interest to you (cell cycle, cell stress...) and inducing a correlated behavior to your sample. To account for biological noise we propose a few extra tools : **partial correlation** and **normalisation using control genes**.
+
+### Partial correlation
+
+Partial correlation isolates the **direct** linear relationship between two population. It can be used as an indicator on validity to use PCA analysis and on controlling for irrelevant biological effects. The validity of PCA analysis is already controlled using the **KMO** test, [see above](#sanity-metrics), which is based on partial correlation.  
+
+In the non-normalised figure, when partial correlation is ran, each pair uses all the other genes as covariates. Meaning we look at the direct linear relation between the pair after removing the effect of **all other population**. Obtaining very high values for a pair at this point suggest that their expression is explained **only by each other** and there are no structural effect to uncover. In such a case you can either group them (mean or median rule...) or remove one from analysis so that their correlation effect doesn't dominate the structural analyis.
+
+In the normalised figure partial correlations is computed using control genes as covariates. In this case finding low partial correlations (**i.e < 0.3**) suggest either that your data set is poorly correlated and there is no structural effect to uncover or that the structure is dominated by noise that is captured is the control genes. In those cases normalisation using control genes is relevant. If partial correlations are strong (**i.e > 0.5**) PCA is already valid and not driven by the noise captured by the control genes, normalisation is not relevant.
 
 ## Co-localization analysis
 
-TODO
+Although this approach was initialy implemented for rna expression analysis I try to adapt it to co-localization. The pipeline is based on the ***colocalization truth table*** also computed in the [colocalization section](./analysis_colocalization) submodule. This table indicate for each spot (rows) **True** in the columns *Population_A* if the spot co-localizes with population A else **False**. The column corresponding to the spot population is always **True**. Principal component analysis requiring normal metrics, the usage of boolean data constrains to switch to **Multiple correspondence analysis (MCA)** an extension of [correspondance analysis](https://en.wikipedia.org/wiki/Correspondence_analysis) with an interpretation analogue to PCA.
+
+
+### Multiple correspondence analysis
