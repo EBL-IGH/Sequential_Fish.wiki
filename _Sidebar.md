@@ -1,7 +1,7 @@
 #
 * [Home](./Home)  
 * [Get started](./get_started)  
-* Material&Methods  
+* [Material&Methods](./materials_methods)  
 
 # Pipeline
 0. [Overview](./pipeline_overview)  
