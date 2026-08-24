@@ -21,7 +21,7 @@
 # Analysis
 
 * [Overview](./analysis_overview)
-* Pipeline data boards
-* Distributions extracts
-* Co-localization
+* [Pipeline data boards](./analysis_data_boards)
+* [Distributions extracts](./analysis_distributions_plot)
+* [Co-localization](./analysis_colocalization)
 * [Multivariate analysis](./analysis_multivariate.)
