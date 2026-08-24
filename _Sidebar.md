@@ -16,7 +16,7 @@
 
 # Viewer
 
-* Module presentation
+* [Module presentation](./viewer_overview)
 
 # Analysis
 
@@ -24,4 +24,4 @@
 * [Pipeline data boards](./analysis_data_boards)
 * [Distributions extracts](./analysis_distributions_plot)
 * [Co-localization](./analysis_colocalization)
-* [Multivariate analysis](./analysis_multivariate.)
+* [Multivariate analysis](./analysis_multivariate)
