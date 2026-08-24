@@ -36,4 +36,4 @@ Following quantification pipeline, a co-localization pipeline was applied to seq
 
 # Statistical description template
 
-[Here]() you can find a template for statistical description based on *nature portfolio* requirements.
+[Here](./statistical_description_template.ods) you can find a template for statistical description based on *nature portfolio* requirements.
