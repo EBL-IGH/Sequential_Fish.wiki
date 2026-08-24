@@ -69,3 +69,9 @@ Although this approach was initialy implemented for rna expression analysis I tr
 
 
 ### Multiple correspondence analysis
+
+### Scree plot and loadings
+
+### Hierachical Clustering
+
+### Network
