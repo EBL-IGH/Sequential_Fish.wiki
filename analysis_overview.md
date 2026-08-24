@@ -14,7 +14,7 @@ Here is a short presentation of analysis pipelines :
 * [Pipeline metrics](./analysis_data_boards) : Generate two data boards containing general information on your quantification and its quality.
 * [Distributions](./analysis_distributions_plot) : Automated generation of basic cell metrics in violin plot for quick insight into your quantification.
 * [Density](./analysis_density) : Experimental pipeline exploring composition of cluster found in your data.
-* [Colocalization](./analysis_colocalization) : Pipeline exploring pairwise co-localization.
+* [Colocalization](./analysis_colocalization) : Pipeline exploring pairwise co-localization .
 * [Multivariate](./analysis_multivariate.md) : Exploratory multivariate analysis aiming at identifying structure in your data.
 
 # Analysis parameters
