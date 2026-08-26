@@ -74,8 +74,29 @@ Multiple correspondence analysis (MCA) was chosen as an analogue technique of PC
 
 ### Scree plot and loadings
 
-The scree plot helps you retain the best number of dimensions in your analysis. Similarly to PCA, **coordinates** are plotted for each dimension
+The scree plot helps you retain the best number of dimensions in your analysis. Similarly to PCA, **coordinates** x-axis is showing dimension but instead of eigenvalues, on y-axis is plotted contribution to intertia as a fraction. In MCA we usually keep dimensions contribution to more than **10%** to global inertia, one can also use the elbow point rule. 
+
+<div align=center>
+<img src="illustrations/multivariate/coloc_scree_plot.png">
+</div>
+
+Loadings are replaced with **categories coordinates** (1 category = 1 reduced dimension) in reduced space. While we use them to understand resulting structure unveil by MCA their interpretation is quite different. Firstly, note that vectors point from origin to categories are **not unitary vectors** their squared sum equals to the inertia contribution of this dimension. What is more the scaling is done in such a way that the distance between categories reflects their dissimilarity in co-occurence patterns. In other words, **proximity between categories indicates similar co-occurence patterns** and **distance from origin indicates strengthness in contributing to intertia**. However given the number of population this can be difficult to represent on a scatter plot. To envision this information we propose the use of a heatmap indicating  structure of reduced dimensions combined with a bipartite network graph.
+
+<div align=center>
+<img src="illustrations/multivariate/coloc_unitary_vector_coordinates.png">
+</div>
+<div align=center>
+<img src="illustrations/multivariate/coloc_unitary_vector_coordinates.png">
+</div>
+
+The network graph is composed of two types of nodes :  
+
+* **Rnas nodes** *round* : Size is proportionate to rna abundancy, their are linked to a category node if they contribute to more than 2% (threshold can be modfied in parameters) to global inertia through a reduced dimension. The edge sizes are proportionate to coordinate value.
+
+* **Categories nodes** *diamond* : Size is proportionate to contribution to global inertia. They are fully connected to each other through a weighted edge representing their proximity, more precisely, chi-squared distance is used (natural metric of MCA).
+
+The network is display in a spring-force layout allowing similar categories to be close and dissimilar categories to be far away.
 
 ### Hierachical Clustering
 
-### Network
+Then final indicator of this multivariate pipeline is based on **hierarchical clustering** which is a **clustering** technique. Controray to MCA, that looks for structure or patterns of co-occurence this will focus on actual co-localization frequencies **ignoring underlying structure**. This **sequentialy group pairs of rna that have a high number of co-localization events** this will favorise highly expressed populations if they show co-localization. Is more meant to identify groups of rnas that have the potential of making a significant biological interaction rather than looking for group of rnas that are driven by a similar effect to co-localize. Hierarchical clustering can be interpreted as a sort of ranking of colocalizations event and is represented trought a **dendogram**. The sequentialy mechanic of this clustering will merge groups in an order based on their similarity (co-localization frequencies) and ends up by forming a group containing all rnas. The similarity between groups (x-axis) is computed using the **Jaccard distance**. 
