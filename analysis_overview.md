@@ -5,7 +5,7 @@ Welcome to the analysis section. In this overview we present the commands used t
 Here is the main command to run an analysis :
 
 ```bash
-(Sequential_Fish) python -m analysis <pipeline_name> <path_to_my_working_directory>
+(Sequential_Fish) python -m Sequential_Fish analysis <pipeline_name> <path_to_my_working_directory>
 ```
 
 <pipeline_name> can be one or several of the following : *'distributions'* ,*'density'*, *'pipeline_metrics'*, *'colocalization'* or *'multivariate'* . Alternatively, you can use the *'all'* keyword to run all pipelines sequentialy.
@@ -17,6 +17,27 @@ Here is a short presentation of analysis pipelines :
 * [Colocalization](./analysis_colocalization) : Pipeline exploring pairwise co-localization .
 * [Multivariate](./analysis_multivariate.md) : Exploratory multivariate analysis aiming at identifying structure in your data.
 
+While running terminal will only comunicate briefly about modules execution however everything is logged in the *analysis_log.log* file which is placed in the *analysis* folder. You can review it if any errors occur so you can track down the problem or communicate it to the github to ask assistance.
+
+<div align=center>
+<img src="illustrations/analysis_overview/analysis_log.png">
+</div>
+
 # Analysis parameters
+
+Before executing analysis you can modify a set of user parameters by running the **settings** module and specifying the **analysis** argument.
+
+```bash
+(Sequential_Fish) python -m Sequential_Fish settings analysis <path_to_my_working_directory>
+```
+
+This command will prompt you with a graphical interface to set up your parameters. Upon validation the settings are stored **inside the working directory** as *JSON* file : *analysis_settings.json*. Keep in mind that ***settings are not general to your Sequential_Fish  installation*** and ***you will have to set them up (or copy the json file) in each working directory***. This is a measure against mixing-up parameters while running several analysis simultaneously.
+
+<div align=center>
+<img src="illustrations/settings/analysis_settings_general_tab.png">
+</div>  
+
+In this section we will cover the *general* tab of analysis settings other settings will be described in their dedicated pipeline section.  
+
 
 # Data structure
