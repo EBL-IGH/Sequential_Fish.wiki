@@ -49,7 +49,7 @@ During this automated analysis **we use the Kaiser criterion**.
 
 ### New dimensions and loadings
 
-PCA yields new orthogonal dimensions explaining a part of total variance. On each of these dimensions rnas contribute differently. The contribution of an rna to a dimension is called **loadings** and is the heart of the analysis. When a group of rnas loads heavily on a dimension it means that part of the sample variance is explained by the group than by the individuals. The ***loadings*** plot allow us to identify the principal components of the new dimensions and thus define and underlying structure of the data.  
+PCA yields new orthogonal dimensions explaining a part of total variance. On each of these dimensions rnas contribute differently. The contribution of an rna to a dimension is called **loadings** and is the heart of the analysis. When a group of rnas loads heavily on a dimension it means that part of the sample variance is explained better by the group than by the individuals. The ***loadings*** plot allow us to identify the principal components of the new dimensions and thus define and underlying structure of the data.  
 
 The results must be interpreted with caution and be used as guides to create or strengthen hypothesis as they are not proving cause-effects relationship, only structural behavior. What is more every data set will yield an underlying structure even if in poorly correlated data this structure will only explain **noise**.  
 
@@ -70,7 +70,11 @@ Although this approach was initialy implemented for rna expression analysis I tr
 
 ### Multiple correspondence analysis
 
+Multiple correspondence analysis (MCA) was chosen as an analogue technique of PCA for usable for boolean data. Refer to [above section](#about-indepedent-techniques) for a thorough insight. Instead of maximizing variance when reducing dimensions MCA aims at maximizing **inertia**. In this context inertia is defined as how much data deviates from complete independance.  
+
 ### Scree plot and loadings
+
+The scree plot helps you retain the best number of dimensions in your analysis. Similarly to PCA, **coordinates** are plotted for each dimension
 
 ### Hierachical Clustering
 
