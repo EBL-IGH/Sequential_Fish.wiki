@@ -40,10 +40,10 @@ This command will prompt you with a graphical interface to set up your parameter
 In this section we will cover the *general* tab of analysis settings other settings will be described in their dedicated pipeline section :
 
 * **Rename rule** (dict) : Dictionary allowing to rename rnas, keys are the current name of a detected rna, values are the new name. Each item is separated by linebreak. Note that the renaming occurs before anything else, so if you use a renamed rna in other parameters **you have to use the new name**.  
-> *Example : POL2A_1 is renamed POLR2A* is the above screenshot.
+> ***Example** : POL2A_1 is renamed POLR2A* is the above screenshot.
 * **Filter rna** (list): List of rna to remove from analysis. Rnas must be writen separated with commas : ','.
 * **Filter cycle** (dict) : Allow the user to remove specific cycles from analysis. Key is the rna distribution to filter and value is a list of integers indicating cycles to remove.  
-*Example : To remove cycles 1,3 and 5 of distribution A and 4,6 of distribution D I should enter :*  
+> *Example : To remove cycles 1,3 and 5 of distribution A and 4,6 of distribution D I should enter :*  
 * **Drift checker** : 
 * **Chroma checker** : 
 * **Foci rnas** : 
