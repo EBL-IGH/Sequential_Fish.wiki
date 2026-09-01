@@ -118,6 +118,14 @@ An entry per image stack, contains information on the results of drift detection
 >    )
 >```
 >If you perform according calibration you can also pass the **reference_wavelength** argument to perform chromatic abberation correction. See [chromatic abberations section](./chromatic_abberations).
+> ***Example** : POL2A_1 is renamed POLR2A* is the above screenshot.
+* **Filter rna** (list): List of rna to remove from analysis. Rnas must be writen separated with commas : ','.
+* **Filter cycle** (dict) : Allow the user to remove specific cycles from analysis. Key is the rna distribution to filter and value is a list of integers indicating cycles to remove.  
+> *Example : To remove cycles 1,3 and 5 of distribution A and 4,6 of distribution D I should enter :*  
+* **Drift checker** : 
+* **Chroma checker** : 
+* **Foci rnas** : 
+* **Frameon** : 
 
 
 ## Data from analysis pipelines 
