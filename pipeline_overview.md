@@ -5,6 +5,10 @@ If you end modifying pipeline parameters and re-runing a script you must re-run 
 
 # Workflow
 
+<div align=center>
+<img src="illustrations/pipeline_overview/workflow.png">
+</div>
+
 # 1. Input
 
 This [step](input) is **critical** and will allow the pipeline to read your data, mapping all your images stacks and associating cycles with the targeted single molecule. To this end you need to organize your working directory in the way described in the [input documentation](input.md). If you are using a stable version of the pipeline once this step is sucessful all the subsequent steps will work.   
@@ -70,4 +74,4 @@ python -m Sequential_Fish pipeline detection "path_to_my_working_directory"
 ```bash
 python -m Sequential_Fish pipeline input detection segmentation "path_to_my_working_directory"
 ```
-*Here first input is run, then detection and finally segmentation.*
+*Here first input is run, then detection and finally segmentation. Note that if one script fails following scrip will still be ran, keep in mind to check script sucesses in run log.*
