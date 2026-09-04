@@ -1,5 +1,11 @@
 This section presents multivariate analysis pipelines that can be performed after quantification. **Exploratory routine** is designed to unveil structure in rna expression (single molecule number) and in co-localization. This analysis is based on [*Multivariate Data Analysis*](https://fr.scribd.com/document/876529227/Multivariate-Data-Analysis-Hair-Et-Al-7th-Ed-2010) by *Hair and al.*
 
+[1. Exploratory analysis](#exploratory-analysis)  
+[1.1 About independent techniques](#about-indepedent-techniques)  
+[1.2 Rna expression analysis](#rna-expression-analysis)  
+[1.3 Co-localization analysis](#co-localization-analysis)  
+[2. Analysis parameters]
+
 # Exploratory analysis
 
 What I call exploratory analysis is usually refered to as indepedent techniques in multivariate analysis. They are designed to find underlying structure in data.  
@@ -99,4 +105,8 @@ The network is display in a spring-force layout allowing similar categories to b
 
 ### Hierachical Clustering
 
-Then final indicator of this multivariate pipeline is based on **hierarchical clustering** which is a **clustering** technique. Controray to MCA, that looks for structure or patterns of co-occurence this will focus on actual co-localization frequencies **ignoring underlying structure**. This **sequentialy group pairs of rna that have a high number of co-localization events** this will favorise highly expressed populations if they show co-localization. Is more meant to identify groups of rnas that have the potential of making a significant biological interaction rather than looking for group of rnas that are driven by a similar effect to co-localize. Hierarchical clustering can be interpreted as a sort of ranking of colocalizations event and is represented trought a **dendogram**. The sequentialy mechanic of this clustering will merge groups in an order based on their similarity (co-localization frequencies) and ends up by forming a group containing all rnas. The similarity between groups (x-axis) is computed using the **Jaccard distance**. 
+Then final indicator of this multivariate pipeline is based on **hierarchical clustering** which is a **clustering** technique. Controray to MCA, that looks for structure or patterns of co-occurence this will focus on actual co-localization frequencies **ignoring underlying structure**. This **sequentialy group pairs of rna that have a high number of co-localization events** this will favorise highly expressed populations if they show co-localization. Is more meant to identify groups of rnas that have the potential of making a significant biological interaction rather than looking for group of rnas that are driven by a similar effect to co-localize. Hierarchical clustering can be interpreted as a sort of ranking of colocalizations event and is represented trought a **dendogram**. The sequentialy mechanic of this clustering will merge groups in an order based on their similarity (co-localization frequencies) and ends up by forming a group containing all rnas. The similarity between groups (x-axis) is computed using the **Jaccard distance**.  
+
+# Analysis parameters
+
+**Control genes** (list) : List of names that were imaged as control genes in your experiment. This allow the creation of the normalised figure for the [rna expression analysis](#rna-expression-analysis). 
