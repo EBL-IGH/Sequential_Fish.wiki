@@ -23,7 +23,7 @@ This script implements the method described above using `skimage.registration.ph
 MAX_WORKERS = min(4, multiprocessing.cpu_count())
 ```
 Generally, drift is computed using 3D images as they contain more spatial informations to correlate, however is some case where noise is dominant applying a max projection first can be more performant. This algorithm will fallback to a 2D max projection anytime the 3D projection finds no drift.  
-**Last but not least** `phase_cross_correlation` yields a 0 value drift when it finds to drift to correct which can either mean there was no drift to correct or that there were not enough spatial correlation **to find any drift to correct**.
+**Last but not least** `phase_cross_correlation` yields a 0 value drift when it finds no drift to correct which can either mean there was no drift to correct or that there were not enough spatial correlation **to find any drift to correct**.
 
 Idealy this should be added to pipeline's parameter to be set up in GUI interface.
 
