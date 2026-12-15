@@ -9,7 +9,7 @@
 1. [Input](./pipeline_input)
 2. [Segmentation](./pipeline_segmentation)
 3. [Detection](./pipeline_detection)
-4. [Drift](./drift)
+4. [Drift](./pipeline_drift)
 5. [Alignement](./pipeline_alignement)
 6. [Washout](./pipeline_washout)
 7. [Quantification](./pipeline_quantification)
